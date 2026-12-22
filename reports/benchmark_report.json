@@ -1,0 +1,112 @@
+{
+  "trained_at_utc": "2026-12-22T15:41:48.505329+00:00",
+  "cartpole_champion": "ppo",
+  "environments": {
+    "CartPole-v1": {
+      "env_id": "CartPole-v1",
+      "solved_threshold": 475.0,
+      "total_timesteps": 24000,
+      "summary": [
+        {
+          "env_id": "CartPole-v1",
+          "algorithm": "ppo",
+          "seeds": [
+            42,
+            7,
+            123
+          ],
+          "mean_final_return": 500.0,
+          "std_final_return": 0.0,
+          "best_seed_return": 500.0,
+          "solve_rate": 1.0,
+          "mean_steps_to_solve": 8192
+        },
+        {
+          "env_id": "CartPole-v1",
+          "algorithm": "dueling_double_dqn",
+          "seeds": [
+            42,
+            7,
+            123
+          ],
+          "mean_final_return": 268.4,
+          "std_final_return": 163.81,
+          "best_seed_return": 500.0,
+          "solve_rate": 0.33,
+          "mean_steps_to_solve": 24000
+        },
+        {
+          "env_id": "CartPole-v1",
+          "algorithm": "dqn",
+          "seeds": [
+            42,
+            7,
+            123
+          ],
+          "mean_final_return": 190.22,
+          "std_final_return": 30.41,
+          "best_seed_return": 231.0,
+          "solve_rate": 0.0,
+          "mean_steps_to_solve": null
+        }
+      ]
+    },
+    "Acrobot-v1": {
+      "env_id": "Acrobot-v1",
+      "solved_threshold": -100.0,
+      "total_timesteps": 24000,
+      "summary": [
+        {
+          "env_id": "Acrobot-v1",
+          "algorithm": "ppo",
+          "seeds": [
+            42,
+            7
+          ],
+          "mean_final_return": -79.78,
+          "std_final_return": 1.38,
+          "best_seed_return": -78.4,
+          "solve_rate": 1.0,
+          "mean_steps_to_solve": 8192
+        },
+        {
+          "env_id": "Acrobot-v1",
+          "algorithm": "dueling_double_dqn",
+          "seeds": [
+            42,
+            7
+          ],
+          "mean_final_return": -85.35,
+          "std_final_return": 3.3,
+          "best_seed_return": -82.05,
+          "solve_rate": 1.0,
+          "mean_steps_to_solve": 16000
+        }
+      ]
+    }
+  },
+  "onnx_benchmark": {
+    "algorithm": "ppo",
+    "obs_dim": 4,
+    "action_agreement": 1.0,
+    "max_score_diff": 5e-07,
+    "max_value_diff": 3.05e-05,
+    "speedup_vs_pytorch": 6.06,
+    "runtimes": [
+      {
+        "runtime": "PyTorch FP32",
+        "file_size_kb": 140.6,
+        "step_p50_us": 129.51,
+        "step_p95_us": 199.29,
+        "control_freq_hz": 7721
+      },
+      {
+        "runtime": "ONNX Runtime FP32",
+        "file_size_kb": 138.0,
+        "step_p50_us": 21.37,
+        "step_p95_us": 32.58,
+        "control_freq_hz": 46795
+      }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rl-policy-lab"
+version = "0.1.0"
+description = "From-scratch PyTorch Deep RL benchmark (DQN, Double+Dueling DQN, and PPO with GAE) on Gymnasium control tasks with multi-seed curves, phase-space value heatmaps, rollout GIFs, ONNX policy export, FastAPI server, and Streamlit simulator."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [
+    { name = "Mae Santos" }
+]
+dependencies = [
+    "torch>=2.3.0",
+    "gymnasium[classic-control]>=1.0.0",
+    "onnx>=1.16.0",
+    "onnxruntime>=1.18.0",
+    "onnxscript>=0.1.0",
+    "numpy>=1.26.0",
+    "pandas>=2.2.0",
+    "pillow>=10.3.0",
+    "matplotlib>=3.9.0",
+    "seaborn>=0.13.0",
+    "fastapi>=0.111.0",
+    "uvicorn>=0.30.0",
+    "streamlit>=1.36.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2.0",
+    "httpx>=0.27.0",
+    "ruff>=0.5.0",
+]
+
+[project.scripts]
+rl-lab = "rl_policy_lab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+ignore = ["E501", "B008"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

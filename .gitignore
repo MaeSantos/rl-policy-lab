@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+
+# Model binaries (reproducible via CLI)
+artifacts/*.pt
+artifacts/*.onnx
+!artifacts/.gitkeep
+
+# OS & Editors
+.DS_Store
+.vscode/
+.idea/
+*.log
